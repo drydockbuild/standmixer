@@ -85,6 +85,7 @@ status: 0.2.12 published and website verified · started: 2026-12-12 · branch: 
 
 - [x] Publish 0.2.12 on GitHub and refresh the website with the complete Optimized defaults (~10m). · started: 2026-12-12 · branch: v0.2.12-release-ultra · took: ~4m
   Published v0.2.12 at abbb2cd. Verified both public ZIPs and SHA256SUMS, native Codex loading, live HTML and images, and the 18-row defaults table at four screen widths. Retained the previous website release for rollback.
+  An isolated upgrade from 0.2.10 to 0.2.12 used both released helpers and the updater with fixture-home installer arguments and simulated CLI registrations. Custom applied routes, named presets, drafts, native settings and the rollback receipt stayed byte-identical through a repeat update. Applying Optimized and restoring the original custom routes also passed.
 
 - [x] Reserve Astra Ultra for release security in Optimized (~7m). · started: 2026-12-12 · branch: v0.2.12-release-ultra · took: ~4m
   Verified both factory profiles against the applied profiles. Installed build 26 and both plugins. Swift, pane and packaged helper checks passed.
