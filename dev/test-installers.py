@@ -929,12 +929,17 @@ class Packages(unittest.TestCase):
                 plugin=source/f'Plugins/{platform}-standmixer'
                 plugin.mkdir(parents=True)
                 (plugin/'payload').write_text('standalone plugin fixture\n')
+                (plugin/'.DS_Store').write_text('metadata')
+                (plugin/'._payload').write_text('sidecar')
+                (plugin/'tests').mkdir()
+                (plugin/'tests/fixture').write_text('test data')
                 shipped_license=PROJECT/f'Plugins/{platform}-standmixer/LICENSE'
                 self.assertEqual(shipped_license.read_bytes(),(PROJECT/'LICENSE').read_bytes())
                 shutil.copyfile(shipped_license,plugin/'LICENSE')
                 subprocess.run(['/bin/sh',str(source/f'dev/package-{platform}-plugin.sh'),'--skip-build'],check=True,capture_output=True,timeout=30)
                 with zipfile.ZipFile(root/archive) as packaged:
                     names=packaged.namelist()
+                    self.assertFalse(any('/._' in n or '/.DS_Store' in n or '/tests/' in n or '__MACOSX/' in n for n in names),names)
                     licenses=[name for name in names if name.count('/')==1 and name.endswith('/LICENSE')]
                     self.assertEqual(len(licenses),1,names)
                     self.assertEqual(packaged.read(licenses[0]),(PROJECT/'LICENSE').read_bytes())

@@ -81,7 +81,7 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: preparing 0.2.10 · started: 2026-12-12 · branch: v0.2.10-optimized · revision: build 24
+status: preparing 0.2.10 · started: 2026-12-12 · branch: publish/0.2.10 · revision: build 24
 
 - [ ] Verify and publish 0.2.10 source, tag, both plugin packages and checksums (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized
 - [x] Implement and verify the Optimized preset for both providers (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized · took: ~7m
@@ -127,6 +127,8 @@ This batch selects models, effort, and explicit teams. Permissions remain with t
   Valid-for: local-021-1
 
 ### Found while working
+
+- [x] Exclude macOS metadata and test fixtures from both plugin ZIPs (~3m). · started: 2026-12-12 · branch: publish/0.2.10 · took: ~2m
 
 - [x] Update the live website version, settings screenshot, and share preview for 0.2.8 and the 6.2 models (~8m, Astra 6.2). · started: 2026-11-17 · branch: website/0.2.8-refresh · took: ~8m
   Published source 5ee6b8d and switched the static release atomically. Verified the v0.2.8 release link, current UI screenshot, Sol/Astra 6.2 share card, 1200×630 image size, desktop/mobile layout, image loading, social metadata, and exact live HTML/image bytes. Browser cache was cleared by a normal reload during final verification; the previous static release is retained for rollback. No application settings changed.

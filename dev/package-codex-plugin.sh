@@ -11,5 +11,8 @@ cp "$PROJECT_DIR/.agents/plugins/marketplace.json" "$STAGE/StandMixer-Codex/.age
 cp "$PROJECT_DIR/README.md" "$STAGE/StandMixer-Codex/README.md"
 cp "$PROJECT_DIR/LICENSE" "$STAGE/StandMixer-Codex/LICENSE"
 ditto "$PROJECT_DIR/Plugins/codex-standmixer" "$STAGE/StandMixer-Codex/Plugins/codex-standmixer"
-ditto -c -k --keepParent "$STAGE/StandMixer-Codex" "$OUTPUT_DIR/StandMixer-Codex-plugin.zip"
+# Start a new archive so removed files cannot survive a repeated build.
+# Keep executable bits but omit Finder metadata, test fixtures and extra fields.
+(cd "$STAGE" && /usr/bin/zip -q -X -y -r package.zip "StandMixer-Codex" -x '*/tests/*' '*/.DS_Store' '*/._*' '*/__MACOSX/*')
+mv -f "$STAGE/package.zip" "$OUTPUT_DIR/StandMixer-Codex-plugin.zip"
 printf 'Created %s\n' "$OUTPUT_DIR/StandMixer-Codex-plugin.zip"

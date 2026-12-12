@@ -11,5 +11,8 @@ cp "$PROJECT_DIR/README.md" "$STAGE/StandMixer-plugin/README.md"
 cp "$PROJECT_DIR/LICENSE" "$STAGE/StandMixer-plugin/LICENSE"
 cp "$PROJECT_DIR/.claude-plugin/marketplace.json" "$STAGE/StandMixer-plugin/.claude-plugin/marketplace.json"
 ditto "$PROJECT_DIR/Plugins/claude-standmixer" "$STAGE/StandMixer-plugin/Plugins/claude-standmixer"
-ditto -c -k --keepParent "$STAGE/StandMixer-plugin" "$OUTPUT_DIR/StandMixer-Claude-plugin.zip"
+# Start a new archive so removed files cannot survive a repeated build.
+# Keep executable bits but omit Finder metadata, test fixtures and extra fields.
+(cd "$STAGE" && /usr/bin/zip -q -X -y -r package.zip "StandMixer-plugin" -x '*/tests/*' '*/.DS_Store' '*/._*' '*/__MACOSX/*')
+mv -f "$STAGE/package.zip" "$OUTPUT_DIR/StandMixer-Claude-plugin.zip"
 printf 'Created %s\n' "$OUTPUT_DIR/StandMixer-Claude-plugin.zip"
