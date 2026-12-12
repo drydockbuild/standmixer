@@ -127,7 +127,7 @@ final class RouteInheritanceTests: XCTestCase {
         }
         XCTAssertTrue(policy.contains("- UI implementation: Implementing visual and interaction changes. Sol 6.2, medium, `standmixer-gpt-6.2-sol-medium`"))
         XCTAssertTrue(policy.contains("- UI review: Reviewing or judging visual and interaction quality. Sol 6.2, high, `standmixer-gpt-6.2-sol-high`"))
-        XCTAssertTrue(policy.contains("- Debugging / root cause: Diagnosing failures, tracing causes, and investigating uncertain behavior. Astra 6.3, ultra"))
+        XCTAssertTrue(policy.contains("- Debugging / root cause: Diagnosing failures, tracing causes, and investigating uncertain behavior. Astra 6.3, max"))
         XCTAssertTrue(preview.changes.contains { $0.path.hasSuffix("standmixer-gpt-6.2-sol-medium.toml") && $0.after.contains("model_reasoning_effort = \"medium\"") })
         XCTAssertFalse(FileManager.default.fileExists(atPath: service.home.path))
     }

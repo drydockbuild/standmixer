@@ -35,7 +35,7 @@ final class ApprovedPresetMatrixTests: XCTestCase {
         let analysis: Worker
         let routine: Worker
         let computer: Worker
-        let security = [Worker(astra, preset == .optimized && platform == .codex ? "ultra" : "max"), Worker(fable, "max")]
+        let security = [Worker(astra, preset == .optimized ? "ultra" : "max"), Worker(fable, "max")]
         switch (preset, platform) {
         case (.fast, .codex):
             planning = Worker(astra, "medium"); layout = Worker(astra, "low"); coding = Worker(astra, "medium"); debugging = Worker(astra, "max")
@@ -46,10 +46,10 @@ final class ApprovedPresetMatrixTests: XCTestCase {
             review = Worker(opus, "medium"); research = Worker(opus, "medium"); analysis = Worker(opus, "max")
             routine = Worker(haiku, "low"); computer = Worker(opus, "medium")
         case (.optimized, _):
-            planning = platform == .codex ? Worker(astra, "ultra") : Worker(fable, "max")
-            layout = planning; coding = Worker(astra, "xhigh"); debugging = Worker(astra, platform == .codex ? "ultra" : "max")
+            planning = Worker(platform == .codex ? astra : fable, "max")
+            layout = planning; coding = Worker(astra, "xhigh"); debugging = Worker(astra, "max")
             review = Worker(platform == .codex ? astra : opus, "max"); research = Worker(platform == .codex ? astra : opus, "xhigh")
-            analysis = platform == .codex ? Worker(astra, "ultra") : Worker(opus, "max"); routine = Worker(platform == .codex ? luna : haiku, "medium")
+            analysis = Worker(platform == .codex ? astra : opus, "max"); routine = Worker(platform == .codex ? luna : haiku, "medium")
             computer = Worker(platform == .codex ? astra : opus, "medium")
         case (.high, _):
             let lead = Worker(platform == .codex ? astra : fable, "max")

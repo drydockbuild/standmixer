@@ -81,7 +81,9 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.11 installed and verified locally · started: 2026-12-12 · branch: v0.2.11-optimized-codex · revision: build 25
+status: 0.2.12 in development · started: 2026-12-12 · branch: v0.2.12-release-ultra · revision: build 26
+
+- [ ] Reserve Astra Ultra for release security in Optimized (~7m). · started: 2026-12-12 · branch: v0.2.12-release-ultra
 
 - [x] Match the Codex Optimized factory preset to the approved local Codex routing (~6m). · started: 2026-12-12 · branch: v0.2.11-optimized-codex · took: ~8m
   Verified the effective Codex routes, inheritance and teams against the applied profile. Swift, Codex and Claude pane suites and packaged helper checks passed. Installed build 25 and both plugins locally.
