@@ -80,7 +80,7 @@ Subsequent updates preserve presets, drafts, backups, and modified or unowned fi
 
 `/standmixer uninstall` or **Sources → Remove StandMixer settings** previews restoration of the original managed settings. The Mac app offers **Settings → Uninstall StandMixer**. Later user edits are preserved. Remove the plugin separately in the host's plugin manager; saved presets, recovery data, source, and the optional app remain.
 
-The [0.2.8 upgrade test plan](docs/upgrade-test.md) covers migration from 0.1.4, a standard update from 0.1.8 or an earlier 0.2.x release, and checking that a repeated update preserves the restore point.
+The [0.2.10 upgrade test plan](docs/upgrade-test.md) covers migration from 0.1.4, a standard update from 0.1.8 or an earlier 0.2.x release, and checking that a repeated update preserves the restore point.
 
 The installer prints the full Terminal command path without changing your shell's PATH. The launcher also accepts `status`, `fast`, `optimized`, `high`, and `uninstall`; routing changes preview first and require `--yes`.
 
