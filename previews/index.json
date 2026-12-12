@@ -1,13 +1,7 @@
 {
-  "title": "StandMixer 0.2.8 website",
+  "title": "StandMixer 0.2.10 website",
   "images": [
-    {
-      "file": "website-0.2.8-live.jpg",
-      "caption": "Live website with the 0.2.8 release link and current settings screenshot."
-    },
-    {
-      "file": "website-social-0.2.8.jpg",
-      "caption": "Current social preview with Astra 6.2 and Sol 6.2."
-    }
+    {"file":"standmixer-codex-0.2.10.jpg","caption":"Optimized assignments in the released Codex pane using isolated factory settings."},
+    {"file":"standmixer-preview-0.2.10.jpg","caption":"Social preview showing the six work groups and routine coding."}
   ]
 }
