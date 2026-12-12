@@ -25,6 +25,7 @@ final class RouteInheritanceTests: XCTestCase {
             $0.judgeModelID = "gpt-6.3-astra"
         }
         edit(.uiImplementation, in: &configuration) {
+            $0.inheritsModel = true
             $0.inheritsEffort = false
             $0.effort = .fixed("medium")
         }
@@ -72,7 +73,7 @@ final class RouteInheritanceTests: XCTestCase {
     func testValidationAndPresetMatchingUseEffectiveValuesThenRejectInvalidEffectiveCombination() throws {
         let service = fixtureService()
         var configuration = StandMixerConfiguration.defaults
-        edit(.uiImplementation, in: &configuration) {
+        edit(.uiReview, in: &configuration) {
             $0.modelID = "dormant-missing-model"
             $0.effort = .fixed("dormant-invalid-level")
             $0.additionalAgents = [.init(modelID: "dormant-missing-worker")]
@@ -82,20 +83,20 @@ final class RouteInheritanceTests: XCTestCase {
         XCTAssertEqual(StandMixerCommandInterface.matchingPreset(configuration, platforms: [.codex, .claude]), .optimized)
         XCTAssertNoThrow(try service.preview(configuration: configuration))
         var explicitlyPinned = configuration
-        edit(.uiImplementation, in: &explicitlyPinned) { $0.inheritsModel = false; $0.modelID = "gpt-6.3-astra" }
+        edit(.uiReview, in: &explicitlyPinned) { $0.inheritsModel = false; $0.modelID = "claude-fable-5-2" }
         XCTAssertNil(StandMixerCommandInterface.matchingPreset(explicitlyPinned, platforms: [.codex, .claude]))
         var invalidParent = configuration
         edit(.ui, in: &invalidParent) { $0.inheritsEffort = true }
         XCTAssertThrowsError(try service.preview(configuration: invalidParent))
-        edit(.ui, in: &configuration) { $0.effort = .fixed("ultra") }
-        edit(.uiImplementation, in: &configuration) {
+        edit(.ui, in: &configuration) { $0.modelID = "gpt-6.3-astra"; $0.effort = .fixed("ultra") }
+        edit(.uiReview, in: &configuration) {
             $0.inheritsModel = false
             $0.modelID = "claude-fable-5-2"
         }
         XCTAssertThrowsError(try service.preview(configuration: configuration)) { error in
             XCTAssertEqual(error.localizedDescription, "Fable 5.2 does not support the selected effort.")
         }
-        edit(.uiImplementation, in: &configuration) {
+        edit(.uiReview, in: &configuration) {
             $0.inheritsEffort = false
             $0.effort = .fixed("max")
         }
@@ -110,7 +111,7 @@ final class RouteInheritanceTests: XCTestCase {
             $0.modelID = "gpt-6.2-sol"
             $0.effort = .fixed("high")
         }
-        edit(.uiImplementation, in: &configuration) { $0.effort = .fixed("medium"); $0.inheritsEffort = false }
+        edit(.uiImplementation, in: &configuration) { $0.inheritsModel = true; $0.effort = .fixed("medium"); $0.inheritsEffort = false }
         let preview = try service.preview(configuration: configuration)
         let policy = try XCTUnwrap(preview.changes.first { $0.path == service.codexHome.appendingPathComponent("AGENTS.md").path }).after
         for guidance in ["Quick ideas covers bounded nontechnical suggestions", "experimental kernels, even when the request says brainstorm or asks for code",
@@ -132,7 +133,7 @@ final class RouteInheritanceTests: XCTestCase {
     func testDebuggingEscalationExportsOrderedConditionalHandoffsAndValidatesEveryTarget() throws {
         let service = fixtureService()
         var configuration = StandMixerConfiguration.defaults
-        let expected = ["claude-fable-5-2", "gpt-6.3-astra", "claude-opus-5-5"]
+        let expected = ["claude-opus-5-5", "claude-fable-5-2"]
         for profile in configuration.profiles {
             let debugging = try XCTUnwrap(profile.effectiveRoute(for: .debugging))
             XCTAssertEqual(debugging.stuckEscalation.map(\.modelID), expected)
@@ -146,7 +147,7 @@ final class RouteInheritanceTests: XCTestCase {
         for platform in AgentPlatform.allCases {
             let instructions = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix(platform == .codex ? "/AGENTS.md" : "/CLAUDE.md") }).after
             let chain = try XCTUnwrap(instructions.split(separator: "\n").first { $0.contains("When debugging is stuck, try in order:") })
-            let names = ["1. Fable 5.2", "2. Astra 6.3", "3. Opus 5.5"]
+            let names = ["1. Opus 5.5", "2. Fable 5.2"]
             let positions = try names.map { try XCTUnwrap(chain.range(of: $0)?.lowerBound) }
             XCTAssertEqual(positions, positions.sorted())
             XCTAssertTrue(instructions.contains("Two failed diagnostic cycles can be a signal"))

@@ -45,26 +45,28 @@ final class ApprovedPresetMatrixTests: XCTestCase {
             planning = Worker(fable, "medium"); layout = Worker(fable, "low"); coding = Worker(opus, "medium"); debugging = Worker(opus, "max")
             review = Worker(opus, "medium"); research = Worker(opus, "medium"); analysis = Worker(opus, "max")
             routine = Worker(haiku, "low"); computer = Worker(opus, "medium")
-        case (.optimized, .codex), (.high, .codex):
-            let effort = preset == .optimized ? "xhigh" : "max"
-            planning = Worker(astra, "max"); layout = Worker(astra, "max"); coding = Worker(astra, effort); debugging = Worker(astra, "max")
-            review = Worker(astra, "max"); research = Worker(astra, effort); analysis = Worker(astra, "max")
-            routine = Worker(luna, "medium"); computer = Worker(astra, "medium")
-        case (.optimized, .claude), (.high, .claude):
-            let effort = preset == .optimized ? "xhigh" : "max"
-            let lead = preset == .optimized ? opus : fable
-            planning = Worker(fable, "max"); layout = Worker(fable, "max"); coding = Worker(lead, effort); debugging = Worker(lead, "max")
-            review = Worker(lead, "max"); research = Worker(lead, effort); analysis = Worker(lead, "max")
-            routine = Worker(haiku, "medium"); computer = Worker(opus, "medium")
+        case (.optimized, _):
+            planning = Worker(platform == .codex ? astra : fable, "max")
+            layout = Worker(fable, "max"); coding = Worker(astra, "xhigh"); debugging = Worker(astra, "max")
+            review = Worker(opus, "max"); research = Worker(platform == .codex ? astra : opus, "xhigh")
+            analysis = Worker(opus, "max"); routine = Worker(platform == .codex ? luna : haiku, "medium")
+            computer = Worker(platform == .codex ? astra : opus, "medium")
+        case (.high, _):
+            let lead = Worker(platform == .codex ? astra : fable, "max")
+            planning = lead; layout = lead; coding = lead; debugging = lead
+            review = lead; research = lead; analysis = lead
+            routine = Worker(platform == .codex ? luna : haiku, "medium")
+            computer = Worker(platform == .codex ? astra : opus, "medium")
         }
         let planningAndDesignSupport = preset == .high ? [Worker(platform == .codex ? fable : astra, "max")] : []
         let otherSupport = preset == .high ? [Worker(platform == .codex ? fable : opus, "max")] : []
         let planningTeam = [planning] + planningAndDesignSupport
         let algorithmsTeam = preset == .fast ? [Worker(planning.id, "high")] : planningTeam
         let designTeam = [layout] + planningAndDesignSupport
-        let development = Worker(platform == .codex ? astra : opus, "medium")
+        let implementationTeam = preset == .optimized ? [Worker(astra, "max")] : designTeam
+        let development = Worker(platform == .codex || preset == .optimized ? astra : opus, "medium")
         return [controller, planningTeam, [Worker(platform == .claude ? opus : planning.id, "medium")], algorithmsTeam,
-                designTeam, designTeam, designTeam, [coding] + otherSupport, [Worker(sol, "max")], [debugging],
+                designTeam, implementationTeam, designTeam, [coding] + otherSupport, [Worker(sol, "max")], [debugging],
                 [review] + otherSupport, [development], security, [research] + otherSupport,
                 [Worker(research.id, "medium")], [analysis] + otherSupport, [routine], [computer]]
     }

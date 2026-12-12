@@ -24,6 +24,8 @@ Sol and Astra assignments now use **Sol 6.2** and **Astra 6.3**. Existing editab
 
 **Fast** keeps strong models at lower effort for ordinary work, **Optimized** matches models and effort to each kind of work, and **High-quality** uses more Fable and two-model teams for substantive work. Presets select workers for warranted tasks without adding mandatory workflow stages.
 
+With both providers enabled, **Optimized** uses Fable 5.2 for design and visual review, Astra 6.3 for UI implementation, general coding, debugging and development security, and Opus 5.5 for code review and deep analysis. When debugging stalls, Opus goes next, then Fable. Release security pairs Astra and Fable independently. Routine coding stays on Sol 6.2. With one provider enabled, presets use native workers.
+
 Six main groups cover Planning & algorithms, Design & UI, General coding, Code review, Research & writing, and Routine tasks. Optional subcategories inherit model, effort, and team settings independently. A fixed child setting stays fixed when its parent changes; **Use parent** restores inheritance. Older saved configurations retain their assignments, including a separate Algorithms override where needed.
 
 Claude Code and Codex stay visible together. Effort bars distinguish fixed levels, ranges, and caller-following settings; their accessible labels and help show the exact policy. Cross-provider assignments say **via Codex** or **via Claude Code**. Model tiers use bottom-up dots and matching name colors. Fully inherited child summaries stay quiet; visible exceptions show complete assignments and aligned team members.

@@ -93,7 +93,8 @@ final class RoutingTeamTests: XCTestCase {
     }
 
     func testDirectCrossProviderAutoPassesCallerIntentWithoutDriverEffort() throws {
-        var configuration = StandMixerConfiguration.defaults
+        // Isolate the Auto worker from unrelated fixed-effort external recipes.
+        var configuration = StandMixerConfiguration.preset(.optimized, availablePlatforms: [.claude])
         let index = try XCTUnwrap(configuration.profiles.firstIndex { $0.platform == .claude })
         let route = try XCTUnwrap(configuration.profiles[index].routes.firstIndex { $0.category == .mechanical })
         configuration.profiles[index].routes[route].modelID = "gpt-6-luna"

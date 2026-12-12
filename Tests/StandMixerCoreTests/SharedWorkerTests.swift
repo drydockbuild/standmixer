@@ -56,6 +56,7 @@ final class SharedWorkerTests: XCTestCase {
     func testRepeatedTeamSlotsAndJudgeReuseOneDefinitionButRequestFreshInstances() throws {
         var configuration = StandMixerConfiguration.defaults
         edit(&configuration, .ui) {
+            $0.modelID = "gpt-6.3-astra"
             $0.teamMode = .parallel
             $0.effort = .auto
             $0.additionalAgents = [.init(modelID: $0.modelID, effort: .auto), .init(modelID: $0.modelID, effort: .auto)]
@@ -121,7 +122,7 @@ final class SharedWorkerTests: XCTestCase {
 
     func testNativeAndExternalWorkersKeepExactModelsEffortAndActualAttribution() throws {
         var configuration = StandMixerConfiguration.defaults
-        edit(&configuration, .ui) { $0.effort = .fixed("ultra") }
+        edit(&configuration, .ui) { $0.modelID = "gpt-6.3-astra"; $0.effort = .fixed("ultra") }
         edit(&configuration, .securityReview) { $0.additionalAgents = [.init(modelID: "claude-opus-5-5", effort: .auto)] }
         edit(&configuration, .routineCoding, platform: .claude) { $0.effort = .fixed("ultra") }
         let preview = try service.preview(configuration: configuration)
