@@ -81,7 +81,9 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.8 published and installed; website and 6.2 previews deployed and verified · started: 2026-11-17 · branch: website/0.2.8-refresh · revision: website-028-1 · Mac build: 22 · took: ~8m
+status: 0.2.9 in development · started: 2026-12-12 · branch: v0.2.9-astra-6.3 · revision: build 23
+
+- [ ] Upgrade Astra to 6.3 and propose Optimized routes from Firecircle 0.6 evidence (~6m). · started: 2026-12-12 · branch: v0.2.9-astra-6.3
 
 - [x] Add six routing groups, independently inherited overrides, and migration that preserves existing assignments (~25m, Sol 6.1). · took: ~25m
 - [x] Add the agreed Optimized defaults and deliberate Fast and High-quality presets (~10m, Sol 6.1). · took: ~20m

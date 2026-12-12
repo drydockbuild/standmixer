@@ -20,7 +20,7 @@ Terminal installation opens the local web interface. Inside Claude Code or Codex
 
 ## Presets and editing
 
-Sol and Astra assignments now use **Sol 6.2** and **Astra 6.2**. Existing editable choices upgrade those model IDs while retaining effort, teams, and overrides; Review & apply updates active worker routing.
+Sol and Astra assignments now use **Sol 6.2** and **Astra 6.3**. Existing editable choices upgrade those model IDs while retaining effort, teams, and overrides; Review & apply updates active worker routing.
 
 **Fast** keeps strong models at lower effort for ordinary work, **Optimized** matches models and effort to each kind of work, and **High-quality** uses more Fable and two-model teams for substantive work. Presets select workers for warranted tasks without adding mandatory workflow stages.
 

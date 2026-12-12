@@ -28,7 +28,7 @@ final class TeamModeTests: XCTestCase {
     }
 
     func testLegacyMissingTeamModeRetainsIndependentManualSemanticsAndExplicitModesPersist() throws {
-        let explicit = Route(category: .planning, modelID: "gpt-6.2-astra", effort: .fixed("high"),
+        let explicit = Route(category: .planning, modelID: "gpt-6.3-astra", effort: .fixed("high"),
             additionalAgents: [.init(modelID: "gpt-6.2-sol", effort: .auto)], resultMode: .user, teamMode: .leadReview)
         var object = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(explicit)) as? [String: Any])
         object.removeValue(forKey: "teamMode")
@@ -54,7 +54,7 @@ final class TeamModeTests: XCTestCase {
         XCTAssertTrue(planning.contains("first worker creates the substantive plan; then the remaining 2 workers give quick focused review of that plan"))
         XCTAssertTrue(planning.contains("not independent replacement plans"))
         let algorithms = try block(.algorithms, in: exported)
-        XCTAssertTrue(algorithms.contains("1. Astra 6.2"))
+        XCTAssertTrue(algorithms.contains("1. Astra 6.3"))
         XCTAssertTrue(algorithms.contains("2. Opus 5.5 via Claude Code"))
         XCTAssertTrue(algorithms.contains("first worker does the substantive work; then the remaining worker gives quick focused review"))
         XCTAssertTrue(algorithms.contains("not full duplicate solves"))

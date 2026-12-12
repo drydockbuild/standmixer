@@ -43,7 +43,7 @@ final class RoutingTeamTests: XCTestCase {
         configuration.profiles[profile].routes[ui].additionalAgents = [
             .init(modelID: "gpt-6.2-sol", effort: .fixed("ultra")),
             .init(modelID: "claude-opus-5-5", effort: .fixed("xhigh")),
-            .init(modelID: "gpt-6.2-astra", effort: .fixed("high"))
+            .init(modelID: "gpt-6.3-astra", effort: .fixed("high"))
         ]
         configuration.profiles[profile].routes[ui].resultMode = .ai
         configuration.profiles[profile].routes[ui].judgeModelID = "claude-opus-5-5"

@@ -30,7 +30,7 @@ struct ModelPicker: View {
     private var customValidation: String? {
         guard !trimmedID.isEmpty else { return nil }
         if excludedModelIDs.contains(trimmedID) { return "This model is already in the sequence." }
-        if AppStore.supersededModelIDs.contains(trimmedID) { return "Use Sol 6.2 or Astra 6.2 for these model families." }
+        if AppStore.supersededModelIDs.contains(trimmedID) { return "Use Sol 6.2 or Astra 6.3 for these model families." }
         if trimmedID == Route.autoControllerModelID { return "Auto is reserved for the Controller setting." }
         let allowed = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.:/[]")
         guard trimmedID.count <= 180, trimmedID.unicodeScalars.allSatisfy({ allowed.contains($0) }) else {

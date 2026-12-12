@@ -111,7 +111,7 @@ public struct ModelSpec: Codable, Hashable, Identifiable, Sendable {
     }
     public static let builtIn: [ModelSpec] = [
         .init(id: "gpt-6.2-sol", label: "Sol 6.2", platform: .codex, defaultEffort: "low"),
-        .init(id: "gpt-6.2-astra", label: "Astra 6.2", platform: .codex, defaultEffort: "medium"),
+        .init(id: "gpt-6.3-astra", label: "Astra 6.3", platform: .codex, defaultEffort: "medium"),
         .init(id: "gpt-6.1-terra", label: "Terra 6.1", platform: .codex, defaultEffort: "low"),
         .init(id: "gpt-6-luna", label: "Luna 6", platform: .codex, supportedEfforts: Array(EffortPolicy.levels.dropLast()), defaultEffort: "medium"),
         .init(id: "claude-opus-5-5", label: "Opus 5.5", platform: .claude, supportedEfforts: Array(EffortPolicy.levels.dropLast()), defaultEffort: "medium"),
@@ -367,7 +367,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
     /// Upgrade exact model references in editable configurations. Applied records
     /// and reviewed plans retain the models that were actually rendered.
     func updatingLegacyCodexModels() -> Self {
-        let replacements = ["gpt-6.1-sol": "gpt-6.2-sol", "gpt-6-astra": "gpt-6.2-astra"]
+        let replacements = ["gpt-6.1-sol": "gpt-6.2-sol", "gpt-6-astra": "gpt-6.3-astra", "gpt-6.2-astra": "gpt-6.3-astra"]
         func updateAssignment(_ assignment: AgentAssignment) -> AgentAssignment {
             var updated = assignment
             updated.modelID = replacements[assignment.modelID] ?? assignment.modelID
@@ -459,7 +459,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
     }
 
     private enum PresetModel: String {
-        case luna = "gpt-6-luna", sol = "gpt-6.2-sol", astra = "gpt-6.2-astra"
+        case luna = "gpt-6-luna", sol = "gpt-6.2-sol", astra = "gpt-6.3-astra"
         case haiku = "claude-haiku-5-5", opus = "claude-opus-5-5", fable = "claude-fable-5-2"
     }
 

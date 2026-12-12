@@ -137,7 +137,7 @@ final class AppStore: ObservableObject {
     var availableModels: [ModelSpec] {
         ModelSpec.catalog(discovered: discoveredModels, custom: configuration.customModels)
     }
-    static let supersededModelIDs: Set<String> = ["gpt-6.1-sol", "gpt-6-astra"]
+    static let supersededModelIDs: Set<String> = ["gpt-6.1-sol", "gpt-6-astra", "gpt-6.2-astra"]
     var selectableModels: [ModelSpec] { availableModels.filter { !Self.supersededModelIDs.contains($0.id) } }
     var presetKey: String {
         if let preferredPresetKey, let candidate = presetConfiguration(preferredPresetKey), matches(candidate) { return preferredPresetKey }

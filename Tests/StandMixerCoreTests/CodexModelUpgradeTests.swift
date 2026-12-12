@@ -18,9 +18,17 @@ final class CodexModelUpgradeTests: XCTestCase {
     override func tearDownWithError() throws { try FileManager.default.removeItem(at: root) }
 
     func testEditableDraftsAndNamedPresetReplaceOnlyExactModelReferences() throws {
-        let previous = configuration(sol: "gpt-6.1-sol", astra: "gpt-6-astra")
-        let expected = configuration(sol: "gpt-6.2-sol", astra: "gpt-6.2-astra")
-        let preset = SavedRoutingPreset(name: "Sol 6.1 and Astra 6 test setup", configuration: previous)
+        try verifyEditableUpgrade(sol: "gpt-6.1-sol", astra: "gpt-6-astra")
+    }
+
+    func testAstra62UpgradePreservesCustomChoices() throws {
+        try verifyEditableUpgrade(sol: "gpt-6.2-sol", astra: "gpt-6.2-astra")
+    }
+
+    private func verifyEditableUpgrade(sol: String, astra: String) throws {
+        let previous = configuration(sol: sol, astra: astra)
+        let expected = configuration(sol: "gpt-6.2-sol", astra: "gpt-6.3-astra")
+        let preset = SavedRoutingPreset(name: "Keep Astra 6.2 in my title", configuration: previous)
         let expectedPreset = SavedRoutingPreset(id: preset.id, name: preset.name, configuration: expected)
         let encoder = JSONEncoder()
         let previousData = try encoder.encode(previous)
@@ -84,8 +92,8 @@ final class CodexModelUpgradeTests: XCTestCase {
         var draft = StandMixerConfiguration.defaults
         let codex = try XCTUnwrap(draft.profiles.firstIndex { $0.platform == .codex })
         let debugging = try XCTUnwrap(draft.profiles[codex].routes.firstIndex { $0.category == .debugging })
-        let older = AgentAssignment(modelID: "gpt-6-astra", effort: .fixed("high"), modelPlatform: .codex)
-        let newer = AgentAssignment(modelID: "gpt-6.2-astra", effort: .fixed("max"), modelPlatform: .codex)
+        let older = AgentAssignment(modelID: "gpt-6.2-astra", effort: .fixed("high"), modelPlatform: .codex)
+        let newer = AgentAssignment(modelID: "gpt-6.3-astra", effort: .fixed("max"), modelPlatform: .codex)
         let other = AgentAssignment(modelID: "gpt-6-luna", effort: .fixed("medium"))
         draft.profiles[codex].routes[debugging].stuckEscalation = [older, other, newer]
         draft.profiles[codex].routes[debugging].additionalAgents = [older, newer]
@@ -113,7 +121,7 @@ final class CodexModelUpgradeTests: XCTestCase {
         try service.saveConfiguration(draft)
 
         var upgradedAstra = astra
-        upgradedAstra.modelID = "gpt-6.2-astra"
+        upgradedAstra.modelID = "gpt-6.3-astra"
         let upgraded = try service.loadConfiguration()
         XCTAssertEqual(upgraded.profile(for: .claude)?.route(for: .debugging)?.stuckEscalation,
                        [first, second, upgradedAstra])
@@ -122,7 +130,7 @@ final class CodexModelUpgradeTests: XCTestCase {
     func testCachedCatalogLabelsNewAndHistoricalModelsByExactID() throws {
         let labels = [
             "gpt-6.1-sol": "Sol 6.1", "gpt-6.2-sol": "Sol 6.2",
-            "gpt-6-astra": "Astra 6", "gpt-6.2-astra": "Astra 6.2",
+            "gpt-6-astra": "Astra 6", "gpt-6.2-astra": "Astra 6.2", "gpt-6.3-astra": "Astra 6.3",
         ]
         let cacheRows = labels.keys.map { ["slug": $0, "display_name": "GPT"] }
         let data = try JSONSerialization.data(withJSONObject: ["models": cacheRows])
@@ -130,8 +138,8 @@ final class CodexModelUpgradeTests: XCTestCase {
 
         XCTAssertEqual(Dictionary(uniqueKeysWithValues: service.discoveredModels().map { ($0.id, $0.label) }), labels)
         let builtIn = Set(ModelSpec.builtIn.map(\.id))
-        XCTAssertTrue(builtIn.isSuperset(of: ["gpt-6.2-sol", "gpt-6.2-astra"]))
-        XCTAssertTrue(builtIn.isDisjoint(with: ["gpt-6.1-sol", "gpt-6-astra"]))
+        XCTAssertTrue(builtIn.isSuperset(of: ["gpt-6.2-sol", "gpt-6.3-astra"]))
+        XCTAssertTrue(builtIn.isDisjoint(with: ["gpt-6.1-sol", "gpt-6-astra", "gpt-6.2-astra"]))
     }
 
     private func configuration(sol: String, astra: String) -> StandMixerConfiguration {
