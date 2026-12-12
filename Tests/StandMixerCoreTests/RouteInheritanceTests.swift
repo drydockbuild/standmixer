@@ -32,6 +32,7 @@ final class RouteInheritanceTests: XCTestCase {
         edit(.uiReview, in: &configuration) {
             $0.inheritsModel = false
             $0.modelID = "gpt-6.3-astra"
+            $0.inheritsEffort = true
             $0.inheritsTeam = false
             $0.teamMode = .leadReview
             $0.resultMode = .user
@@ -75,7 +76,6 @@ final class RouteInheritanceTests: XCTestCase {
         var configuration = StandMixerConfiguration.defaults
         edit(.uiReview, in: &configuration) {
             $0.modelID = "dormant-missing-model"
-            $0.effort = .fixed("dormant-invalid-level")
             $0.additionalAgents = [.init(modelID: "dormant-missing-worker")]
             $0.resultMode = .ai
             $0.judgeModelID = "dormant-missing-judge"
@@ -92,6 +92,7 @@ final class RouteInheritanceTests: XCTestCase {
         edit(.uiReview, in: &configuration) {
             $0.inheritsModel = false
             $0.modelID = "claude-fable-5-2"
+            $0.inheritsEffort = true
         }
         XCTAssertThrowsError(try service.preview(configuration: configuration)) { error in
             XCTAssertEqual(error.localizedDescription, "Fable 5.2 does not support the selected effort.")
@@ -112,6 +113,7 @@ final class RouteInheritanceTests: XCTestCase {
             $0.effort = .fixed("high")
         }
         edit(.uiImplementation, in: &configuration) { $0.inheritsModel = true; $0.effort = .fixed("medium"); $0.inheritsEffort = false }
+        edit(.uiReview, in: &configuration) { $0.inheritsEffort = true }
         let preview = try service.preview(configuration: configuration)
         let policy = try XCTUnwrap(preview.changes.first { $0.path == service.codexHome.appendingPathComponent("AGENTS.md").path }).after
         for guidance in ["Quick ideas covers bounded nontechnical suggestions", "experimental kernels, even when the request says brainstorm or asks for code",
@@ -125,7 +127,7 @@ final class RouteInheritanceTests: XCTestCase {
         }
         XCTAssertTrue(policy.contains("- UI implementation: Implementing visual and interaction changes. Sol 6.2, medium, `standmixer-gpt-6.2-sol-medium`"))
         XCTAssertTrue(policy.contains("- UI review: Reviewing or judging visual and interaction quality. Sol 6.2, high, `standmixer-gpt-6.2-sol-high`"))
-        XCTAssertTrue(policy.contains("- Debugging / root cause: Diagnosing failures, tracing causes, and investigating uncertain behavior. Astra 6.3, max"))
+        XCTAssertTrue(policy.contains("- Debugging / root cause: Diagnosing failures, tracing causes, and investigating uncertain behavior. Astra 6.3, ultra"))
         XCTAssertTrue(preview.changes.contains { $0.path.hasSuffix("standmixer-gpt-6.2-sol-medium.toml") && $0.after.contains("model_reasoning_effort = \"medium\"") })
         XCTAssertFalse(FileManager.default.fileExists(atPath: service.home.path))
     }

@@ -37,7 +37,7 @@ final class SharedWorkerTests: XCTestCase {
             }
         }
         let codex = workers(optimized).filter { $0.path.hasPrefix(service.codexHome.path + "/") }.map { URL(fileURLWithPath: $0.path).lastPathComponent }
-        XCTAssertEqual(Set(codex), ["standmixer-gpt-6.3-astra-max.toml", "standmixer-gpt-6.3-astra-xhigh.toml", "standmixer-gpt-6.3-astra-medium.toml", "standmixer-gpt-6.2-sol-max.toml", "standmixer-gpt-6-luna-medium.toml"])
+        XCTAssertEqual(Set(codex), ["standmixer-gpt-6.3-astra-ultra.toml", "standmixer-gpt-6.3-astra-max.toml", "standmixer-gpt-6.3-astra-xhigh.toml", "standmixer-gpt-6.3-astra-medium.toml", "standmixer-gpt-6.2-sol-max.toml", "standmixer-gpt-6-luna-medium.toml"])
     }
 
     func testRoleOnlyChangeUpdatesRoutingWithoutRewritingSharedWorkersOrSettings() throws {

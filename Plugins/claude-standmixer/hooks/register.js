@@ -1,7 +1,7 @@
 // Native Claude Code mod. No Node, web view, prompt submission, or model calls.
 // All settings, preset recipes, provider validation, and writes belong to the helper.
 const PANE = 'standmixer';
-const PANE_VERSION = '0.2.10';
+const PANE_VERSION = '0.2.11';
 const OPENED = 'settings-opened-v1';
 const CONTROLLER_AUTO = 'Auto keeps the current native model and effort. Saved defaults stay unchanged. A pinned model applies to new sessions; this chat keeps its current model.';
 const isAutoController = route => route?.category === 'coordinator' && route.modelID === 'auto';

@@ -472,14 +472,13 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
         case (.fast, .claude):
             assignments = [.planning: (.fable, "medium"), .ui: (.fable, "low"), .implementation: (.opus, "medium"),
                            .review: (.opus, "medium"), .research: (.opus, "medium"), .mechanical: (.haiku, "low")]
-        case (.optimized, _) where !nativeOnly:
-            assignments = [.planning: (platform == .codex ? .astra : .fable, "max"), .ui: (.fable, "max"),
-                           .implementation: (.astra, "xhigh"), .review: (.opus, "max"),
-                           .research: (platform == .codex ? .astra : .opus, "xhigh"),
-                           .mechanical: (platform == .codex ? .luna : .haiku, "medium")]
         case (.optimized, .codex):
-            assignments = [.planning: (.astra, "max"), .ui: (.astra, "max"), .implementation: (.astra, "xhigh"),
+            assignments = [.planning: (.astra, "ultra"), .ui: (.astra, "ultra"), .implementation: (.astra, "xhigh"),
                            .review: (.astra, "max"), .research: (.astra, "xhigh"), .mechanical: (.luna, "medium")]
+        case (.optimized, .claude) where !nativeOnly:
+            assignments = [.planning: (.fable, "max"), .ui: (.fable, "max"),
+                           .implementation: (.astra, "xhigh"), .review: (.opus, "max"),
+                           .research: (.opus, "xhigh"), .mechanical: (.haiku, "medium")]
         case (.optimized, .claude):
             assignments = [.planning: (.fable, "max"), .ui: (.fable, "max"), .implementation: (.opus, "xhigh"),
                            .review: (.opus, "max"), .research: (.opus, "xhigh"), .mechanical: (.haiku, "medium")]
@@ -509,12 +508,17 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
         let strongNative: PresetModel = platform == .codex ? .astra : .opus
         let mixedOptimized = preset == .optimized && !nativeOnly
         switch category {
+        case .uiImplementation where preset == .optimized && platform == .codex:
+            return parent.child(category, modelID: mixedOptimized ? PresetModel.astra.rawValue : nil, effort: .fixed("max"))
+        case .uiReview where preset == .optimized && platform == .codex:
+            return parent.child(category, effort: .fixed("max"))
         case .uiImplementation where mixedOptimized:
             return parent.child(category, modelID: PresetModel.astra.rawValue)
         case .developmentSecurity where mixedOptimized:
-            return parent.child(category, modelID: PresetModel.astra.rawValue, effort: .fixed("medium"))
-        case .deepAnalysis where mixedOptimized && platform == .codex:
-            return parent.child(category, modelID: PresetModel.opus.rawValue, effort: .fixed("max"))
+            return parent.child(category, modelID: (platform == .codex ? PresetModel.opus : PresetModel.astra).rawValue,
+                                effort: .fixed("medium"))
+        case .deepAnalysis where preset == .optimized && platform == .codex:
+            return parent.child(category, modelID: mixedOptimized ? PresetModel.astra.rawValue : nil, effort: .fixed("ultra"))
         case .algorithms where preset == .fast:
             return parent.child(category, effort: .fixed("high"))
         case .quickIdeas:
@@ -529,7 +533,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
             return parent.child(category, modelID: preset == .fast ? strongNative.rawValue : nil, effort: .fixed("max"))
         case .debugging:
             var route = parent.child(category, modelID: preset == .fast ? strongNative.rawValue : nil,
-                                     effort: .fixed("max"), team: preset == .high ? [] : nil)
+                                     effort: .fixed(preset == .optimized && platform == .codex ? "ultra" : "max"), team: preset == .high ? [] : nil)
             let targets: [PresetModel]
             if mixedOptimized { targets = [.opus, .fable] }
             else if nativeOnly { targets = platform == .codex ? [.astra] : [.fable, .opus] }
@@ -549,7 +553,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
             let team: [AgentAssignment] = nativeOnly ? [] : [
                 .init(id: presetWorkerID(platform == .codex ? 109 : 209), modelID: PresetModel.fable.rawValue, effort: .fixed("max"))
             ]
-            var route = parent.child(category, modelID: lead.rawValue, effort: .fixed("max"), team: team)
+            var route = parent.child(category, modelID: lead.rawValue, effort: .fixed(preset == .optimized && platform == .codex ? "ultra" : "max"), team: team)
             route.teamMode = .parallel
             return route
         case .computerUse:
