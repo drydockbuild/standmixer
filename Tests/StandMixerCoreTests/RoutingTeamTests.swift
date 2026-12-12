@@ -49,7 +49,7 @@ final class RoutingTeamTests: XCTestCase {
         configuration.profiles[profile].routes[ui].judgeModelID = "claude-opus-5-5"
         let preview = try service.preview(configuration: configuration, platforms: [.codex])
         let workerFiles = preview.changes.filter { $0.path.contains("/agents/") }
-        XCTAssertEqual(workerFiles.count, 7, "Inherited roles share definitions; explicit fixed overrides use their own definitions.")
+        XCTAssertEqual(workerFiles.count, 8, "Inherited roles share definitions; explicit fixed overrides use their own definitions.")
         XCTAssertTrue(workerFiles.contains { $0.path.hasSuffix("standmixer-gpt-6.2-sol-ultra.toml") && $0.after.contains("ultra") })
         XCTAssertFalse(workerFiles.contains { $0.path.hasSuffix("standmixer-claude-opus-5-5-xhigh.toml") })
         let guide = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix(".agents/skills/standmixer/references/external-workers.md") })

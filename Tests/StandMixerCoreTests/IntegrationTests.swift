@@ -140,6 +140,7 @@ final class IntegrationTests: XCTestCase {
         let codexIndex = try XCTUnwrap(configuration.profiles.firstIndex { $0.platform == .codex })
         let visualIndex = try XCTUnwrap(configuration.profiles[codexIndex].routes.firstIndex { $0.category == .ui })
         configuration.profiles[codexIndex].routes[visualIndex].modelID = "claude-haiku-5-5"
+        configuration.profiles[codexIndex].routes[visualIndex].effort = .fixed("max")
         let preview = try service.preview(configuration: configuration)
         let codexUI = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix(".agents/skills/standmixer/references/external-workers.md") })
         XCTAssertFalse(codexUI.after.contains("model = \"gpt-6-luna\""))

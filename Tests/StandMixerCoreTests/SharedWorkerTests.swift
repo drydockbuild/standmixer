@@ -63,6 +63,9 @@ final class SharedWorkerTests: XCTestCase {
             $0.resultMode = .ai
             $0.judgeModelID = $0.modelID
         }
+        for category in [WorkCategory.uiImplementation, .uiReview] {
+            edit(&configuration, category) { $0.inheritsEffort = true }
+        }
         let preview = try service.preview(configuration: configuration, platforms: [.codex])
         let matching = workers(preview).filter { $0.path.hasSuffix("standmixer-gpt-6.3-astra-auto.toml") }
         XCTAssertEqual(matching.count, 1)
