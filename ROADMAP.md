@@ -81,9 +81,10 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.10 in development · started: 2026-12-12 · branch: v0.2.10-optimized · revision: build 24
+status: 0.2.10 installed and Optimized applied locally, unpublished · started: 2026-12-12 · branch: v0.2.10-optimized · revision: build 24
 
-- [ ] Implement, test and apply the approved Optimized preset for both providers (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized
+- [x] Implement, test and apply the approved Optimized preset for both providers (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized · took: ~7m
+  Build 24 and both plugins verified. Swift 392 passed, one filesystem skip. Codex 118 and Claude 61 passed. Packaged helper and embedded interface passed. Applied nine reviewed file changes. Second preview clean, restore available.
 
 - [x] Upgrade Astra to 6.3 and propose Optimized routes from Firecircle 0.6 evidence (~6m). · started: 2026-12-12 · branch: v0.2.9-astra-6.3 · took: ~4m
   Mac build 23 and both plugins installed. Swift 392 passed, one filesystem skip. Codex 118 and Claude 61 passed. Packaged helper, embedded UI and signatures verified. Active routing unchanged. Optimized proposal delivered separately.
