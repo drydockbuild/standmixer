@@ -81,9 +81,10 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: preparing 0.2.10 · started: 2026-12-12 · branch: publish/0.2.10 · revision: build 24
+status: 0.2.10 published and verified · started: 2026-12-12 · branch: publish/0.2.10 · revision: build 24
 
-- [ ] Verify and publish 0.2.10 source, tag, both plugin packages and checksums (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized
+- [x] Verify and publish 0.2.10 source, tag, both plugin packages and checksums (~15m). · started: 2026-12-12 · branch: publish/0.2.10 · took: ~8m
+  Published v0.2.10 at c365ad0. Verified both downloads against the tagged files and SHA256SUMS, including executable permissions, universal architectures and signatures. All 45 installer tests and native Codex loading passed.
 - [x] Implement and verify the Optimized preset for both providers (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized · took: ~7m
 - [x] Upgrade Astra to 6.3 and evaluate Optimized routes (~6m). · started: 2026-12-12 · branch: v0.2.9-astra-6.3 · took: ~4m
 
