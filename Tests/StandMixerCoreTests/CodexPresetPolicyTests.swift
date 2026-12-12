@@ -13,6 +13,7 @@ final class CodexPresetPolicyTests: XCTestCase {
         let profileIndex = try XCTUnwrap(configuration.profiles.firstIndex { $0.platform == .codex })
         let routeIndex = try XCTUnwrap(configuration.profiles[profileIndex].routes.firstIndex { $0.category == .ui })
         configuration.profiles[profileIndex].routes[routeIndex].modelID = "claude-fable-5-1"
+        configuration.profiles[profileIndex].routes[routeIndex].effort = .fixed("max")
         configuration.profiles[profileIndex].routes[routeIndex].additionalAgents = [
             .init(modelID: "claude-haiku-5-5", modelPlatform: .claude),
         ]

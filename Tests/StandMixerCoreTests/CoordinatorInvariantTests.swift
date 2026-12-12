@@ -42,6 +42,7 @@ final class CoordinatorInvariantTests: XCTestCase {
             let profile = try XCTUnwrap(configuration.profiles.firstIndex { $0.platform == platform })
             let visual = try XCTUnwrap(configuration.profiles[profile].routes.firstIndex { $0.category == .ui })
             configuration.profiles[profile].routes[visual].modelID = sonnet.id
+            configuration.profiles[profile].routes[visual].effort = .fixed("max")
         }
         try service.saveConfiguration(configuration)
         XCTAssertEqual(try service.loadConfiguration(), configuration)
