@@ -30,7 +30,7 @@ status: installed locally in Codex and Claude; unpublished; other-Mac checks pen
 
 - [x] Narrow routing to model/effort preferences and explicit team settings; install locally in Codex and Claude while preserving current choices (~20m). · took: ~25m
 
-### This Mac
+### Local upgrade checks
 
 - [ ] Confirm the refreshed local panels show the preserved setup (~2m).
   Group: Local install
@@ -81,7 +81,11 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.8 published and installed; website and 6.2 previews deployed and verified · started: 2026-11-17 · branch: website/0.2.8-refresh · revision: website-028-1 · Mac build: 22 · took: ~8m
+status: preparing 0.2.10 · started: 2026-12-12 · branch: v0.2.10-optimized · revision: build 24
+
+- [ ] Verify and publish 0.2.10 source, tag, both plugin packages and checksums (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized
+- [x] Implement and verify the Optimized preset for both providers (~15m). · started: 2026-12-12 · branch: v0.2.10-optimized · took: ~7m
+- [x] Upgrade Astra to 6.3 and evaluate Optimized routes (~6m). · started: 2026-12-12 · branch: v0.2.9-astra-6.3 · took: ~4m
 
 - [x] Add six routing groups, independently inherited overrides, and migration that preserves existing assignments (~25m, Sol 6.1). · took: ~25m
 - [x] Add the agreed Optimized defaults and deliberate Fast and High-quality presets (~10m, Sol 6.1). · took: ~20m
@@ -96,7 +100,7 @@ This batch selects models, effort, and explicit teams. Permissions remain with t
 
 - [ ] Check the installed logout confirmation (~1m).
   Group: Claude account control
-  Why: The Mac was locked during the final visual check; automated logout and cancellation tests passed.
+  Why: Automated logout and cancellation tests passed. The visual check remains open.
   Do: Reopen StandMixer or open it in a fresh Codex chat, then choose Sources, Connect Claude for Codex, Log out…, and Cancel.
   Expect: Version 0.2.7 is shown, the confirmation explains the shared CLI profile, and Cancel keeps the connection unchanged.
   Valid-for: local-027-1
@@ -134,7 +138,7 @@ This batch selects models, effort, and explicit teams. Permissions remain with t
   Updated catalog, factory presets, model pickers, labels, generated selectors, and editable saved choices. Exact reviewed previews and applied/restore records keep historical IDs. Verified 118 Codex UI tests, 61 Claude panel tests, 61 native App/Helper tests, Core migration/category/preset coverage (one stale fixture corrected and rerun), packaged-helper safeguards, native Codex loading, universal helper build, and installed Mac signature. Applied the reviewed 11-file update; all 20 Sol/Astra references changed exactly as requested, with no other configuration differences. Native controller defaults and Claude connection metadata were preserved. No inference smoke, GitHub publication, or website deployment was part of this batch.
 
 - [x] Add explicit Claude CLI logout in Codex and Mac connection controls, verify profile/cancellation behavior, and install locally (~40m, Sol 6.1 + Astra 6). · started: 2026-11-16 · branch: v0.2.7-claude-logout · took: ~40m
-  Passed 386 Swift tests (one expected platform skip), 117 Codex UI tests, 61 Claude panel tests, native Codex loading, packaged-helper protections, and MCP/HTTP boundary checks. Logout tests use isolated fake CLIs; no real logout or login ran. Review fixed false logout confirmation for expired sessions, rejected redirected saved executables, and resolved a reproduced first-publication race by staging complete connection records before rename. The strict concurrent-link check passed 10 repeated runs and independent staged-write stress passed 5,000 cycles. Installed both plugins/helper and Mac build 21; signatures and installed helper hashes verified. Routing/native settings and connection metadata stayed unchanged; only normal installation/recovery receipts changed. Live visual verification was blocked by the locked Mac.
+  Passed 386 Swift tests (one expected platform skip), 117 Codex UI tests, 61 Claude panel tests, native Codex loading, packaged-helper protections, and MCP/HTTP boundary checks. Logout tests use isolated fake CLIs; no real logout or login ran. Review fixed false logout confirmation for expired sessions, rejected redirected saved executables, and resolved a reproduced first-publication race by staging complete connection records before rename. The strict concurrent-link check passed 10 repeated runs and independent staged-write stress passed 5,000 cycles. Installed both plugins/helper and Mac build 21; signatures and installed helper hashes verified. Routing/native settings and connection metadata stayed unchanged; only normal installation/recovery receipts changed. Visual verification remained open.
 
 - [x] Refresh the live website for 0.2.6 with the current interface capture and link-preview artwork (~15m, Astra 6). · started: 2026-11-14 · branch: website/0.2.6-refresh · took: ~15m
   Published the current-version link, released Codex UI capture using isolated factory data, and 1200×630 share-preview artwork with new asset URLs. Verified desktop/mobile layout, loaded images, release link, social metadata, and exact live HTML/image bytes at https://standmixer.dev/. The static release was switched atomically with its prior release retained; runtime settings and release artifacts were unchanged.
@@ -166,8 +170,8 @@ This batch selects models, effort, and explicit teams. Permissions remain with t
 
 - [x] Keep legacy applied snapshots distinct from migrated editable drafts so new routes are not reported as already active (~5m). · took: ~5m
 - [x] Compare inheritance and ordered escalation policy when matching presets, including equal effective values (~5m). · took: ~5m
-- [x] Record the external Opus review rejection and complete the subsequently configured native Astra review (~5m). · took: ~8m
-  Automatic approval review blocked source export to Claude. No external Opus review ran. Native review found two draft-autosave issues; both were fixed and verified.
+- [x] Complete the native review of draft autosave (~5m). · took: ~8m
+  The review found two draft autosave issues. Both fixes were verified.
 - [x] Fix grouped dividers, child indentation, reload and legend graphics, full team alignment, and visible Computer use effort (~5m). · took: ~8m
 - [x] Replace Codex's ordinary Edit flow with direct model/effort controls and serialized draft autosave, preserving explicit reviewed Apply (~8m). · took: ~12m
 

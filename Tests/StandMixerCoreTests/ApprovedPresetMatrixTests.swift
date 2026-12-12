@@ -23,7 +23,7 @@ final class ApprovedPresetMatrixTests: XCTestCase {
     // Independent fixtures in visible category order, including fixed child
     // efforts and the ordered Codex security team.
     private func expectedTeams(_ preset: StandMixerPreset, _ platform: AgentPlatform) -> [[Worker]] {
-        let astra = "gpt-6.2-astra", sol = "gpt-6.2-sol", luna = "gpt-6-luna"
+        let astra = "gpt-6.3-astra", sol = "gpt-6.2-sol", luna = "gpt-6-luna"
         let fable = "claude-fable-5-2", opus = "claude-opus-5-5", haiku = "claude-haiku-5-5"
         let controller = [Worker("auto", "auto")]
         let planning: Worker
@@ -45,32 +45,34 @@ final class ApprovedPresetMatrixTests: XCTestCase {
             planning = Worker(fable, "medium"); layout = Worker(fable, "low"); coding = Worker(opus, "medium"); debugging = Worker(opus, "max")
             review = Worker(opus, "medium"); research = Worker(opus, "medium"); analysis = Worker(opus, "max")
             routine = Worker(haiku, "low"); computer = Worker(opus, "medium")
-        case (.optimized, .codex), (.high, .codex):
-            let effort = preset == .optimized ? "xhigh" : "max"
-            planning = Worker(astra, "max"); layout = Worker(astra, "max"); coding = Worker(astra, effort); debugging = Worker(astra, "max")
-            review = Worker(astra, "max"); research = Worker(astra, effort); analysis = Worker(astra, "max")
-            routine = Worker(luna, "medium"); computer = Worker(astra, "medium")
-        case (.optimized, .claude), (.high, .claude):
-            let effort = preset == .optimized ? "xhigh" : "max"
-            let lead = preset == .optimized ? opus : fable
-            planning = Worker(fable, "max"); layout = Worker(fable, "max"); coding = Worker(lead, effort); debugging = Worker(lead, "max")
-            review = Worker(lead, "max"); research = Worker(lead, effort); analysis = Worker(lead, "max")
-            routine = Worker(haiku, "medium"); computer = Worker(opus, "medium")
+        case (.optimized, _):
+            planning = Worker(platform == .codex ? astra : fable, "max")
+            layout = Worker(fable, "max"); coding = Worker(astra, "xhigh"); debugging = Worker(astra, "max")
+            review = Worker(opus, "max"); research = Worker(platform == .codex ? astra : opus, "xhigh")
+            analysis = Worker(opus, "max"); routine = Worker(platform == .codex ? luna : haiku, "medium")
+            computer = Worker(platform == .codex ? astra : opus, "medium")
+        case (.high, _):
+            let lead = Worker(platform == .codex ? astra : fable, "max")
+            planning = lead; layout = lead; coding = lead; debugging = lead
+            review = lead; research = lead; analysis = lead
+            routine = Worker(platform == .codex ? luna : haiku, "medium")
+            computer = Worker(platform == .codex ? astra : opus, "medium")
         }
         let planningAndDesignSupport = preset == .high ? [Worker(platform == .codex ? fable : astra, "max")] : []
         let otherSupport = preset == .high ? [Worker(platform == .codex ? fable : opus, "max")] : []
         let planningTeam = [planning] + planningAndDesignSupport
         let algorithmsTeam = preset == .fast ? [Worker(planning.id, "high")] : planningTeam
         let designTeam = [layout] + planningAndDesignSupport
-        let development = Worker(platform == .codex ? astra : opus, "medium")
+        let implementationTeam = preset == .optimized ? [Worker(astra, "max")] : designTeam
+        let development = Worker(platform == .codex || preset == .optimized ? astra : opus, "medium")
         return [controller, planningTeam, [Worker(platform == .claude ? opus : planning.id, "medium")], algorithmsTeam,
-                designTeam, designTeam, designTeam, [coding] + otherSupport, [Worker(sol, "max")], [debugging],
+                designTeam, implementationTeam, designTeam, [coding] + otherSupport, [Worker(sol, "max")], [debugging],
                 [review] + otherSupport, [development], security, [research] + otherSupport,
                 [Worker(research.id, "medium")], [analysis] + otherSupport, [routine], [computer]]
     }
 
     private let models: [String: (label: String, provider: AgentPlatform)] = [
-        "gpt-6.2-astra": ("Astra 6.2", .codex),
+        "gpt-6.3-astra": ("Astra 6.3", .codex),
         "gpt-6.2-sol": ("Sol 6.2", .codex),
         "gpt-6.1-terra": ("Terra 6.1", .codex),
         "gpt-6-luna": ("Luna 6", .codex),
@@ -159,13 +161,13 @@ final class ApprovedPresetMatrixTests: XCTestCase {
                     XCTAssertEqual(planning.additionalAgents.count, preset == .high ? 1 : 0)
                     let security = try XCTUnwrap(profile.effectiveRoute(for: .securityReview))
                     XCTAssertTrue(security.additionalAgents.isEmpty)
-                    let reviewer = platform == .codex ? "gpt-6.2-astra" : "claude-fable-5-2"
+                    let reviewer = platform == .codex ? "gpt-6.3-astra" : "claude-fable-5-2"
                     XCTAssertEqual(security.modelID, reviewer)
                     XCTAssertEqual(security.effort, .fixed("max"))
                     let debugging = try XCTUnwrap(profile.effectiveRoute(for: .debugging))
                     XCTAssertTrue(debugging.additionalAgents.isEmpty)
                     XCTAssertEqual(debugging.stuckEscalation.map(\.modelID),
-                                   platform == .codex ? ["gpt-6.2-astra"] : ["claude-fable-5-2", "claude-opus-5-5"])
+                                   platform == .codex ? ["gpt-6.3-astra"] : ["claude-fable-5-2", "claude-opus-5-5"])
                     XCTAssertTrue(debugging.stuckEscalation.allSatisfy { $0.effort == .fixed("max") })
                     let coordinator = try XCTUnwrap(profile.route(for: .coordinator))
                     XCTAssertTrue(coordinator.additionalAgents.isEmpty)
@@ -221,7 +223,7 @@ final class ApprovedPresetMatrixTests: XCTestCase {
                         }
                         XCTAssertFalse(block.contains("compare-only"))
                     }
-                    let escalation = [Worker("claude-fable-5-2", "max"), Worker("gpt-6.2-astra", "max"), Worker("claude-opus-5-5", "max")]
+                    let escalation = [Worker("claude-fable-5-2", "max"), Worker("gpt-6.3-astra", "max"), Worker("claude-opus-5-5", "max")]
                     let expectedWorkers = Set((teams.dropFirst().flatMap { $0 } + escalation).filter { models[$0.id]?.provider == platform }.map { "standmixer-\($0.id)-\($0.effort)." + (platform == .codex ? "toml" : "md") })
                     let actualWorkers = preview.changes.filter { $0.path.hasPrefix(root.appendingPathComponent("agents").path + "/") }
                     XCTAssertEqual(Set(actualWorkers.map { URL(fileURLWithPath: $0.path).lastPathComponent }), expectedWorkers)

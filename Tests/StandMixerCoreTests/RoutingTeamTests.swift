@@ -43,7 +43,7 @@ final class RoutingTeamTests: XCTestCase {
         configuration.profiles[profile].routes[ui].additionalAgents = [
             .init(modelID: "gpt-6.2-sol", effort: .fixed("ultra")),
             .init(modelID: "claude-opus-5-5", effort: .fixed("xhigh")),
-            .init(modelID: "gpt-6.2-astra", effort: .fixed("high"))
+            .init(modelID: "gpt-6.3-astra", effort: .fixed("high"))
         ]
         configuration.profiles[profile].routes[ui].resultMode = .ai
         configuration.profiles[profile].routes[ui].judgeModelID = "claude-opus-5-5"
@@ -93,7 +93,8 @@ final class RoutingTeamTests: XCTestCase {
     }
 
     func testDirectCrossProviderAutoPassesCallerIntentWithoutDriverEffort() throws {
-        var configuration = StandMixerConfiguration.defaults
+        // Isolate the Auto worker from unrelated fixed-effort external recipes.
+        var configuration = StandMixerConfiguration.preset(.optimized, availablePlatforms: [.claude])
         let index = try XCTUnwrap(configuration.profiles.firstIndex { $0.platform == .claude })
         let route = try XCTUnwrap(configuration.profiles[index].routes.firstIndex { $0.category == .mechanical })
         configuration.profiles[index].routes[route].modelID = "gpt-6-luna"

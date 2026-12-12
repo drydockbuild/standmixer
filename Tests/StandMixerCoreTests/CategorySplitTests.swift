@@ -60,7 +60,7 @@ final class CategorySplitTests: XCTestCase {
             expected.category = route.category
             XCTAssertEqual(current.effectiveRoute(for: route.category), expected)
         }
-        XCTAssertEqual(current.route(for: .research)?.modelID, "gpt-6.2-astra")
+        XCTAssertEqual(current.route(for: .research)?.modelID, "gpt-6.3-astra")
         XCTAssertEqual(try JSONDecoder().decode(RoutingProfile.self, from: JSONEncoder().encode(current)), current)
     }
 
@@ -234,9 +234,9 @@ final class CategorySplitTests: XCTestCase {
         let codexSkillPaths = Set(service.controlURLs(.codex).map(\.path))
         XCTAssertTrue(preview.changes.allSatisfy { $0.path.hasPrefix(service.codexHome.path + "/") || codexSkillPaths.contains($0.path) || $0.path == service.externalWorkerGuideURL(.codex).path })
         XCTAssertEqual(preview.changes.filter(\.isDeletion).count, legacyNames.count)
-        let algorithm = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix("standmixer-gpt-6.2-astra-max.toml") })
+        let algorithm = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix("standmixer-gpt-6.3-astra-max.toml") })
         let review = try XCTUnwrap(preview.changes.first { $0.path == service.externalWorkerGuideURL(.codex).path })
-        XCTAssertTrue(algorithm.after.contains("gpt-6.2-astra"))
+        XCTAssertTrue(algorithm.after.contains("gpt-6.3-astra"))
         XCTAssertNotEqual(algorithm.path, review.path, "Optimized Algorithms stays native; Security review uses Fable.")
         XCTAssertTrue(review.after.contains("claude-fable-5-2"))
         let instructions = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix("AGENTS.md") })

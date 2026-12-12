@@ -111,7 +111,7 @@ public struct ModelSpec: Codable, Hashable, Identifiable, Sendable {
     }
     public static let builtIn: [ModelSpec] = [
         .init(id: "gpt-6.2-sol", label: "Sol 6.2", platform: .codex, defaultEffort: "low"),
-        .init(id: "gpt-6.2-astra", label: "Astra 6.2", platform: .codex, defaultEffort: "medium"),
+        .init(id: "gpt-6.3-astra", label: "Astra 6.3", platform: .codex, defaultEffort: "medium"),
         .init(id: "gpt-6.1-terra", label: "Terra 6.1", platform: .codex, defaultEffort: "low"),
         .init(id: "gpt-6-luna", label: "Luna 6", platform: .codex, supportedEfforts: Array(EffortPolicy.levels.dropLast()), defaultEffort: "medium"),
         .init(id: "claude-opus-5-5", label: "Opus 5.5", platform: .claude, supportedEfforts: Array(EffortPolicy.levels.dropLast()), defaultEffort: "medium"),
@@ -367,7 +367,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
     /// Upgrade exact model references in editable configurations. Applied records
     /// and reviewed plans retain the models that were actually rendered.
     func updatingLegacyCodexModels() -> Self {
-        let replacements = ["gpt-6.1-sol": "gpt-6.2-sol", "gpt-6-astra": "gpt-6.2-astra"]
+        let replacements = ["gpt-6.1-sol": "gpt-6.2-sol", "gpt-6-astra": "gpt-6.3-astra", "gpt-6.2-astra": "gpt-6.3-astra"]
         func updateAssignment(_ assignment: AgentAssignment) -> AgentAssignment {
             var updated = assignment
             updated.modelID = replacements[assignment.modelID] ?? assignment.modelID
@@ -459,7 +459,7 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
     }
 
     private enum PresetModel: String {
-        case luna = "gpt-6-luna", sol = "gpt-6.2-sol", astra = "gpt-6.2-astra"
+        case luna = "gpt-6-luna", sol = "gpt-6.2-sol", astra = "gpt-6.3-astra"
         case haiku = "claude-haiku-5-5", opus = "claude-opus-5-5", fable = "claude-fable-5-2"
     }
 
@@ -472,6 +472,11 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
         case (.fast, .claude):
             assignments = [.planning: (.fable, "medium"), .ui: (.fable, "low"), .implementation: (.opus, "medium"),
                            .review: (.opus, "medium"), .research: (.opus, "medium"), .mechanical: (.haiku, "low")]
+        case (.optimized, _) where !nativeOnly:
+            assignments = [.planning: (platform == .codex ? .astra : .fable, "max"), .ui: (.fable, "max"),
+                           .implementation: (.astra, "xhigh"), .review: (.opus, "max"),
+                           .research: (platform == .codex ? .astra : .opus, "xhigh"),
+                           .mechanical: (platform == .codex ? .luna : .haiku, "medium")]
         case (.optimized, .codex):
             assignments = [.planning: (.astra, "max"), .ui: (.astra, "max"), .implementation: (.astra, "xhigh"),
                            .review: (.astra, "max"), .research: (.astra, "xhigh"), .mechanical: (.luna, "medium")]
@@ -502,7 +507,14 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
     private static func presetChild(_ category: WorkCategory, parent: Route, preset: StandMixerPreset,
                                     platform: AgentPlatform, nativeOnly: Bool) -> Route {
         let strongNative: PresetModel = platform == .codex ? .astra : .opus
+        let mixedOptimized = preset == .optimized && !nativeOnly
         switch category {
+        case .uiImplementation where mixedOptimized:
+            return parent.child(category, modelID: PresetModel.astra.rawValue)
+        case .developmentSecurity where mixedOptimized:
+            return parent.child(category, modelID: PresetModel.astra.rawValue, effort: .fixed("medium"))
+        case .deepAnalysis where mixedOptimized && platform == .codex:
+            return parent.child(category, modelID: PresetModel.opus.rawValue, effort: .fixed("max"))
         case .algorithms where preset == .fast:
             return parent.child(category, effort: .fixed("high"))
         case .quickIdeas:
@@ -518,7 +530,10 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
         case .debugging:
             var route = parent.child(category, modelID: preset == .fast ? strongNative.rawValue : nil,
                                      effort: .fixed("max"), team: preset == .high ? [] : nil)
-            let targets: [PresetModel] = !nativeOnly ? [.fable, .astra, .opus] : platform == .codex ? [.astra] : [.fable, .opus]
+            let targets: [PresetModel]
+            if mixedOptimized { targets = [.opus, .fable] }
+            else if nativeOnly { targets = platform == .codex ? [.astra] : [.fable, .opus] }
+            else { targets = [.fable, .astra, .opus] }
             let stableOrder: [PresetModel] = [.fable, .astra, .opus]
             route.stuckEscalation = targets.map { model in
                 let index = stableOrder.firstIndex(of: model)!

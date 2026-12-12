@@ -458,8 +458,8 @@ public actor StandMixerClaudeConnectionService {
     }
 }
 
-/// One owned process group per probe/login/logout. Adapted from Sketchwright's InvocationProcessGroup:
-/// retain the exited leader until all signaling is done, so its group ID cannot be recycled.
+/// Each probe, login or logout owns one process group.
+/// Retain the exited leader until all signaling is done, so its group ID cannot be recycled.
 final class ClaudeConnectionProcess: @unchecked Sendable {
     enum Failure: Error { case cancelled, timedOut, launchFailed }
     struct Result: Sendable {

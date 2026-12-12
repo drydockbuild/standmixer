@@ -439,7 +439,7 @@ final class ModInterfaceTests: XCTestCase {
         try write(".codex/config.toml", original)
         for preset in [StandMixerPreset.fast, .high] {
             let configuration = pinnedControllers(.preset(preset, availablePlatforms: [.codex, .claude]),
-                                                  codex: preset == .fast ? "gpt-6-luna" : "gpt-6.2-astra",
+                                                  codex: preset == .fast ? "gpt-6-luna" : "gpt-6.3-astra",
                                                   claude: preset == .fast ? "claude-haiku-5-5" : "claude-opus-5-5")
             let planned = try await send(.init(action: .preview, configuration: configuration, platforms: [.codex, .claude]))
             let plan = try XCTUnwrap(planned.1["preview"] as? [String: Any])
@@ -448,7 +448,7 @@ final class ModInterfaceTests: XCTestCase {
         }
         let plan = try await send(.init(action: .previewUninstall))
         let uninstall = try XCTUnwrap(plan.1["preview"] as? [String: Any])
-        XCTAssertTrue(try read(".codex/config.toml").contains("gpt-6.2-astra"))
+        XCTAssertTrue(try read(".codex/config.toml").contains("gpt-6.3-astra"))
         let result = try await send(.init(action: .uninstall, previewID: id(uninstall)), to: interface(freshService()))
         XCTAssertEqual(result.0.exitCode, 0, String(decoding: result.0.output, as: UTF8.self))
         let restored = try read(".codex/config.toml")

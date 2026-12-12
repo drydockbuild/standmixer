@@ -20,9 +20,11 @@ Terminal installation opens the local web interface. Inside Claude Code or Codex
 
 ## Presets and editing
 
-Sol and Astra assignments now use **Sol 6.2** and **Astra 6.2**. Existing editable choices upgrade those model IDs while retaining effort, teams, and overrides; Review & apply updates active worker routing.
+Sol and Astra assignments now use **Sol 6.2** and **Astra 6.3**. Existing editable choices upgrade those model IDs while retaining effort, teams, and overrides; Review & apply updates active worker routing.
 
 **Fast** keeps strong models at lower effort for ordinary work, **Optimized** matches models and effort to each kind of work, and **High-quality** uses more Fable and two-model teams for substantive work. Presets select workers for warranted tasks without adding mandatory workflow stages.
+
+With both providers enabled, **Optimized** uses Fable 5.2 for design and visual review, Astra 6.3 for UI implementation, general coding, debugging and development security, and Opus 5.5 for code review and deep analysis. When debugging stalls, Opus goes next, then Fable. Release security pairs Astra and Fable independently. Routine coding stays on Sol 6.2. With one provider enabled, presets use native workers.
 
 Six main groups cover Planning & algorithms, Design & UI, General coding, Code review, Research & writing, and Routine tasks. Optional subcategories inherit model, effort, and team settings independently. A fixed child setting stays fixed when its parent changes; **Use parent** restores inheritance. Older saved configurations retain their assignments, including a separate Algorithms override where needed.
 
@@ -78,7 +80,7 @@ Subsequent updates preserve presets, drafts, backups, and modified or unowned fi
 
 `/standmixer uninstall` or **Sources → Remove StandMixer settings** previews restoration of the original managed settings. The Mac app offers **Settings → Uninstall StandMixer**. Later user edits are preserved. Remove the plugin separately in the host's plugin manager; saved presets, recovery data, source, and the optional app remain.
 
-The [0.2.8 upgrade test plan](docs/upgrade-test.md) covers migration from 0.1.4, a standard update from 0.1.8 or an earlier 0.2.x release, and checking that a repeated update preserves the restore point.
+The [0.2.10 upgrade test plan](docs/upgrade-test.md) covers migration from 0.1.4, a standard update from 0.1.8 or an earlier 0.2.x release, and checking that a repeated update preserves the restore point.
 
 The installer prints the full Terminal command path without changing your shell's PATH. The launcher also accepts `status`, `fast`, `optimized`, `high`, and `uninstall`; routing changes preview first and require `--yes`.
 

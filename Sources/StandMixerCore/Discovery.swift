@@ -35,8 +35,8 @@ extension IntegrationService {
               let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
               let models = root["models"] as? [[String: Any]] else { return [] }
         let knownLabels = [
-            "gpt-6.2-sol": "Sol 6.2", "gpt-6.2-astra": "Astra 6.2",
-            "gpt-6.1-sol": "Sol 6.1", "gpt-6-astra": "Astra 6",
+            "gpt-6.2-sol": "Sol 6.2", "gpt-6.3-astra": "Astra 6.3",
+            "gpt-6.1-sol": "Sol 6.1", "gpt-6-astra": "Astra 6", "gpt-6.2-astra": "Astra 6.2",
             "gpt-6-luna": "Luna 6", "gpt-6.1-terra": "Terra 6.1",
         ]
         return models.compactMap { item in
