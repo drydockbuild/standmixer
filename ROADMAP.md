@@ -81,9 +81,10 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.10 published, website refresh in progress · started: 2026-12-12 · branch: website/0.2.10-refresh · revision: build 24
+status: 0.2.10 published, website deployed and verified · started: 2026-12-12 · branch: website/0.2.10-refresh · revision: build 24
 
-- [ ] Refresh the release link, Optimized settings screenshot and social preview on standmixer.dev (~10m). · started: 2026-12-12 · branch: website/0.2.10-refresh
+- [x] Refresh the release link, Optimized settings screenshot and social preview on standmixer.dev (~10m). · started: 2026-12-12 · branch: website/0.2.10-refresh · took: ~6m
+  Published website commit 3b4ecd6. Verified the release link, live HTML and asset bytes, 1200×630 social card and layouts at 320, 390, 768 and 1440 pixels. Retained the previous site for rollback.
 
 - [x] Verify and publish 0.2.10 source, tag, both plugin packages and checksums (~15m). · started: 2026-12-12 · branch: publish/0.2.10 · took: ~8m
   Published v0.2.10 at c365ad0. Verified both downloads against the tagged files and SHA256SUMS, including executable permissions, universal architectures and signatures. All 45 installer tests and native Codex loading passed.
