@@ -115,6 +115,9 @@ struct StandMixerHelper {
         }
         guard uiRoot == nil else { writeFailure("--ui-root is used only with --mcp or --serve-ui."); exit(2) }
         if arguments.first == "--standmixer" {
+            if arguments.dropFirst().first == "worker-display" {
+                exit(WorkerDisplay.run(Array(arguments.dropFirst(2))))
+            }
             if arguments.dropFirst().first == "run-claude" {
                 exit(await StandMixerClaudeWorker.run(arguments: Array(arguments.dropFirst(2)), service: service))
             }
