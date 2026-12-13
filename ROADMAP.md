@@ -81,9 +81,10 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: preparing 0.2.13 release · started: 2026-12-12 · branch: v0.2.13-worker-display · revision: build 27
+status: 0.2.13 published and website verified · started: 2026-12-12 · branch: v0.2.13-worker-display · revision: build 27
 
-- [ ] Publish 0.2.13 on GitHub and update standmixer.dev with worker progress and upgrade instructions (~9m). · started: 2026-12-12 · branch: v0.2.13-worker-display
+- [x] Publish 0.2.13 on GitHub and update standmixer.dev with worker progress and upgrade instructions (~9m). · started: 2026-12-12 · branch: v0.2.13-worker-display · took: ~4m
+  Verified v0.2.13 at 8cd1a12, both public plugin downloads, checksums, signatures, native Codex loading and the worker display fixtures. Live HTML and images matched the release. Upgrade instructions and the full preset table passed at four screen widths.
 
 - [x] Show external workers as tracked jobs with readable progress and model-first labels (~8m). · started: 2026-12-12 · branch: v0.2.13-worker-display · took: ~8m
   Tested both generated pipelines with simulated workers, including live progress, full commands, errors, cancellation and nonzero exit status. Verified the installed helper and applied instructions. Live display confirmed in Claude Code.
