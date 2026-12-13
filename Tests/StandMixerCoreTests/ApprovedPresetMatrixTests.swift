@@ -23,7 +23,7 @@ final class ApprovedPresetMatrixTests: XCTestCase {
     // Independent fixtures in visible category order, including fixed child
     // efforts and the ordered Codex security team.
     private func expectedTeams(_ preset: StandMixerPreset, _ platform: AgentPlatform) -> [[Worker]] {
-        let astra = "gpt-6.3-astra", sol = "gpt-6.2-sol", luna = "gpt-6-luna"
+        let astra = "gpt-6.3-astra", luna = "gpt-6-luna"
         let fable = "claude-fable-5-2", opus = "claude-opus-5-5", haiku = "claude-haiku-5-5"
         let controller = [Worker("auto", "auto")]
         let planning: Worker
@@ -67,7 +67,7 @@ final class ApprovedPresetMatrixTests: XCTestCase {
         let uiReview = preset == .optimized && platform == .codex ? [Worker(astra, "max")] : designTeam
         let development = Worker((platform == .codex) != (preset == .optimized) ? astra : opus, "medium")
         return [controller, planningTeam, [Worker(platform == .claude ? opus : planning.id, "medium")], algorithmsTeam,
-                designTeam, implementationTeam, uiReview, [coding] + otherSupport, [Worker(sol, "max")], [debugging],
+                designTeam, implementationTeam, uiReview, [coding] + otherSupport, [Worker(astra, "high")], [debugging],
                 [review] + otherSupport, [development], security, [research] + otherSupport,
                 [Worker(research.id, "medium")], [analysis] + otherSupport, [routine], [computer]]
     }
@@ -156,8 +156,8 @@ final class ApprovedPresetMatrixTests: XCTestCase {
                         XCTAssertNil(route.judgeModelID)
                     }
                     let routineCoding = try XCTUnwrap(profile.effectiveRoute(for: .routineCoding))
-                    XCTAssertEqual(routineCoding.modelID, platform == .codex ? "gpt-6.2-sol" : "claude-opus-5-5")
-                    XCTAssertEqual(routineCoding.effort, .fixed("max"))
+                    XCTAssertEqual(routineCoding.modelID, platform == .codex ? "gpt-6.3-astra" : "claude-opus-5-5")
+                    XCTAssertEqual(routineCoding.effort, .fixed(platform == .codex ? "high" : "max"))
                     let planning = try XCTUnwrap(profile.effectiveRoute(for: .planning))
                     XCTAssertEqual(planning.additionalAgents.count, preset == .high ? 1 : 0)
                     let security = try XCTUnwrap(profile.effectiveRoute(for: .securityReview))

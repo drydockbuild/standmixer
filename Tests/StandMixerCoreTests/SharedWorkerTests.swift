@@ -37,7 +37,7 @@ final class SharedWorkerTests: XCTestCase {
             }
         }
         let codex = workers(optimized).filter { $0.path.hasPrefix(service.codexHome.path + "/") }.map { URL(fileURLWithPath: $0.path).lastPathComponent }
-        XCTAssertEqual(Set(codex), ["standmixer-gpt-6.3-astra-ultra.toml", "standmixer-gpt-6.3-astra-max.toml", "standmixer-gpt-6.3-astra-xhigh.toml", "standmixer-gpt-6.3-astra-medium.toml", "standmixer-gpt-6.2-sol-max.toml", "standmixer-gpt-6-luna-medium.toml"])
+        XCTAssertEqual(Set(codex), ["standmixer-gpt-6.3-astra-ultra.toml", "standmixer-gpt-6.3-astra-max.toml", "standmixer-gpt-6.3-astra-xhigh.toml", "standmixer-gpt-6.3-astra-medium.toml", "standmixer-gpt-6.3-astra-high.toml", "standmixer-gpt-6-luna-medium.toml"])
     }
 
     func testRoleOnlyChangeUpdatesRoutingWithoutRewritingSharedWorkersOrSettings() throws {
@@ -127,7 +127,7 @@ final class SharedWorkerTests: XCTestCase {
         var configuration = StandMixerConfiguration.defaults
         edit(&configuration, .ui) { $0.modelID = "gpt-6.3-astra"; $0.effort = .fixed("ultra") }
         edit(&configuration, .securityReview) { $0.additionalAgents = [.init(modelID: "claude-opus-5-5", effort: .auto)] }
-        edit(&configuration, .routineCoding, platform: .claude) { $0.effort = .fixed("ultra") }
+        edit(&configuration, .routineCoding, platform: .claude) { $0.modelID = "gpt-6.2-sol"; $0.effort = .fixed("ultra") }
         let preview = try service.preview(configuration: configuration)
         let native = try XCTUnwrap(workers(preview).first { $0.path.hasSuffix(".codex/agents/standmixer-gpt-6.3-astra-ultra.toml") })
         XCTAssertTrue(native.after.contains("model = \"gpt-6.3-astra\""))

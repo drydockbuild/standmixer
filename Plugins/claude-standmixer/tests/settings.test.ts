@@ -845,8 +845,8 @@ test('Connections shows version and Check now explicitly refreshes without apply
   await $.command.run({command:'standmixer',args:''});const ui=await $.ui.mount({...pane,surface:'desktop'});
   await ui.press({key:'more'});await ui.press({key:'check-updates'});
   expect(fixture.calls.filter(x=>x.action==='checkUpdates').at(-1)).toEqual({action:'checkUpdates',refresh:true});
-  expect(await ui.find({type:'Text',text:'StandMixer 0.2.13'})).toBeDefined();
-  expect(await ui.find({type:'Text',text:'v0.2.13'})).toBeDefined();
+  expect(await ui.find({type:'Text',text:'StandMixer 0.2.14'})).toBeDefined();
+  expect(await ui.find({type:'Text',text:'v0.2.14'})).toBeDefined();
   expect(await ui.find({type:'Text',text:'v0.1.5'})).toBeUndefined();
   expect(await ui.find({type:'Text',text:'Up to date.'})).toBeDefined();
   expect(fixture.calls.some(x=>['apply','saveDraft','inspect'].includes(x.action))).toBe(false);

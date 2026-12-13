@@ -148,7 +148,7 @@ final class IntegrationTests: XCTestCase {
         XCTAssertTrue(codexUI.after.contains("--model"))
         let claudeReview = try XCTUnwrap(preview.changes.first { $0.path.hasSuffix(".claude/skills/standmixer/references/external-workers.md") })
         XCTAssertFalse(claudeReview.after.contains("model: claude-haiku-5-5"))
-        XCTAssertTrue(claudeReview.after.contains("gpt-6.2-sol"))
+        XCTAssertTrue(claudeReview.after.contains("external-gpt-6.3-astra-high"))
     }
 
     func testBothRoutingProfilesAreRequired() {

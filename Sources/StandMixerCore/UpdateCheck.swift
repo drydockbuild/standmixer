@@ -2,7 +2,7 @@ import Darwin
 import Foundation
 
 public enum StandMixerRelease {
-    public static let version = "0.2.13"
+    public static let version = "0.2.14"
 }
 
 public struct StandMixerUpdate: Codable, Sendable {

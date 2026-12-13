@@ -546,8 +546,8 @@ public struct StandMixerConfiguration: Codable, Hashable, Sendable {
             }
             return route
         case .routineCoding:
-            let model: PresetModel = nativeOnly && platform == .claude ? .opus : .sol
-            return parent.child(category, modelID: model.rawValue, effort: .fixed("max"), team: preset == .high ? [] : nil)
+            let model: PresetModel = nativeOnly && platform == .claude ? .opus : .astra
+            return parent.child(category, modelID: model.rawValue, effort: .fixed(model == .astra ? "high" : "max"), team: preset == .high ? [] : nil)
         case .securityReview:
             let lead: PresetModel = nativeOnly && platform == .claude ? .fable : .astra
             let team: [AgentAssignment] = nativeOnly ? [] : [
