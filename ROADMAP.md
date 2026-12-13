@@ -81,9 +81,10 @@ status: published 0.1.8 on 2026-11-10 (33b5e67) · started: 2026-11-10 · branch
 - [x] Verify and install the display update locally without modifying any assignments (~7m). · took: ~5m
 
 ## 0.2
-status: 0.2.13 in development · started: 2026-12-12 · branch: v0.2.13-worker-display · revision: build 27
+status: 0.2.13 installed and verified locally · started: 2026-12-12 · branch: v0.2.13-worker-display · revision: build 27
 
-- [ ] Show external workers as tracked jobs with readable progress and model-first labels (~8m). · started: 2026-12-12 · branch: v0.2.13-worker-display
+- [x] Show external workers as tracked jobs with readable progress and model-first labels (~8m). · started: 2026-12-12 · branch: v0.2.13-worker-display · took: ~8m
+  Tested both generated pipelines with simulated workers, including live progress, full commands, errors, cancellation and nonzero exit status. Verified the installed helper and applied instructions. Live host rendering remains unverified.
 
 - [x] Publish 0.2.12 on GitHub and refresh the website with the complete Optimized defaults (~10m). · started: 2026-12-12 · branch: v0.2.12-release-ultra · took: ~4m
   Published v0.2.12 at abbb2cd. Verified both public ZIPs and SHA256SUMS, native Codex loading, live HTML and images, and the 18-row defaults table at four screen widths. Retained the previous website release for rollback.
