@@ -59,7 +59,8 @@ final class RoutingTeamTests: XCTestCase {
         configuration.profiles[profile].routes[ui].additionalAgents = []
         configuration.profiles[profile].routes[ui].resultMode = .coordinator
         let reduced = try service.preview(configuration: configuration, platforms: [.codex])
-        XCTAssertEqual(reduced.changes.filter(\.isDeletion).count, 2, "Keep the active shared definitions and remove the now-unused explicit effort variants.")
+        let deleted = reduced.changes.filter(\.isDeletion).map { URL(fileURLWithPath: $0.path).lastPathComponent }
+        XCTAssertEqual(deleted, ["standmixer-gpt-6.2-sol-ultra.toml"], "Routine coding still uses the shared Astra High worker.")
         _ = try service.apply(preview: reduced)
         XCTAssertFalse(try String(contentsOfFile: guide.path, encoding: .utf8).contains("--effort 'xhigh'"))
         _ = try service.restoreLast()
